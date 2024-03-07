@@ -69,5 +69,23 @@ export default defineType({
       type: 'cta',
       title: 'Call To Action',
     },
+    {
+      name: 'lineBreak',
+      type: 'object',
+      title: 'Line Break',
+      fields: [
+        {
+          type: 'string',
+          name: 'type',
+          options: {
+            list: [
+              { title: 'Line', value: 'line' },
+              { title: 'Break', value: 'break' },
+            ],
+          },
+          title: 'Line / Break',
+        },
+      ],
+    },
   ],
 })
