@@ -1,2 +1,5 @@
 /node_modules
+/.sanity
+/dist
+*.tsbuildinfo
 .env
