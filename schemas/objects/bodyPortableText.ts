@@ -1,4 +1,4 @@
-import { defineType } from 'sanity'
+import { defineArrayMember, defineType } from 'sanity'
 
 export default defineType({
   name: 'bodyPortableText',
@@ -49,14 +49,11 @@ export default defineType({
         ],
       },
     },
-    // You can add additional types here. Note that you can't use
-    // primitive types such as 'string' and 'number' in the same array
-    // as a block type.
-    {
-      type: 'image',
-      hidden: () => true,
-      options: { hotspot: true },
-    },
+    // Preserve the legacy image member and its hidden flag for existing posts.
+    defineArrayMember(
+      { type: 'image', hidden: () => true, options: { hotspot: true } },
+      { strict: false },
+    ),
     {
       type: 'featuredMedia',
       title: 'Image',

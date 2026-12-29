@@ -1,5 +1,5 @@
 import { defineConfig } from 'sanity'
-import { deskTool } from 'sanity/desk'
+import { structureTool } from 'sanity/structure'
 import Logo from './components/Logo'
 import { media } from 'sanity-plugin-media'
 import { schemaTypes } from './schemas'
@@ -10,7 +10,7 @@ export default defineConfig({
   title: 'Art Killing Apathy',
   projectId: 'ppo5s5uj',
   dataset: 'production',
-  plugins: [deskTool(), media(), visionTool()],
+  plugins: [structureTool(), media(), visionTool()],
   schema: {
     types: schemaTypes,
   },
