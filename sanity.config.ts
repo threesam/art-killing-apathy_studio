@@ -10,7 +10,8 @@ export default defineConfig({
   title: 'Art Killing Apathy',
   projectId: 'ppo5s5uj',
   dataset: 'production',
-  plugins: [structureTool(), media(), visionTool()],
+  // Existing document links use the original /desk tool name.
+  plugins: [structureTool({ name: 'desk' }), media(), visionTool()],
   schema: {
     types: schemaTypes,
   },
