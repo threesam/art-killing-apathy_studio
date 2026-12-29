@@ -1,10 +1,11 @@
 import { defineType } from 'sanity'
+import { existingDocumentActions } from '../existingDocumentActions'
 
 export default defineType({
   name: 'page',
   type: 'document',
   title: 'Page',
-  __experimental_actions: [/*'create',*/ 'update', /*'delete',*/ 'publish'],
+  ...existingDocumentActions,
   fields: [
     {
       name: 'title',

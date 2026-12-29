@@ -1,11 +1,11 @@
 import { defineType } from 'sanity'
+import { existingDocumentActions } from '../existingDocumentActions'
 
 export default defineType({
   name: 'siteSettings',
   type: 'document',
   title: 'Site Settings',
-  // @ts-ignore experimental
-  __experimental_actions: [/*'create',*/ 'update', /*'delete',*/ 'publish'],
+  ...existingDocumentActions,
   fields: [
     {
       name: 'title',
