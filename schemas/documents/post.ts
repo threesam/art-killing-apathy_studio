@@ -1,5 +1,5 @@
 import { defineType } from 'sanity'
-import { format, parseISO } from 'date-fns'
+import { format, isValid, parseISO } from 'date-fns'
 
 export default defineType({
   name: 'post',
@@ -116,11 +116,11 @@ export default defineType({
       media: 'featuredMedia',
     },
     prepare({ title = 'No title', publishedAt, media }) {
-      const date = format(parseISO(publishedAt), 'yyyy/MM/dd')
+      const date = typeof publishedAt === 'string' ? parseISO(publishedAt) : null
       return {
         title,
         media,
-        subtitle: publishedAt ? date : 'no publishing date',
+        subtitle: date && isValid(date) ? format(date, 'yyyy/MM/dd') : 'no publishing date',
       }
     },
   },
